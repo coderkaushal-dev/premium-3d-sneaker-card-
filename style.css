@@ -1,0 +1,159 @@
+/* =========================================
+   PROJECT: 3D E-commerce Product Card
+   AUTHOR: Coder Kaushal
+   WEBSITE: https://coderkaushal.com
+========================================= */
+
+/* --- Reset & Base Styles --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #131313; 
+}
+
+/* --- Card Architecture (3D Perspective) --- */
+.card {
+    position: relative;
+    width: 90%; 
+    max-width: 350px; 
+    height: 500px;
+    background: #232323;
+    border-radius: 20px;
+    box-shadow: 0 15px 25px rgba(0, 0, 0, 0.5);
+    padding: 20px;
+    transform-style: preserve-3d; 
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* --- Visual Effects & Positioning --- */
+.sneaker-showcase {
+    position: relative;
+    height: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transform: translateZ(60px); /* Pushes object towards viewer */
+}
+
+.glow-circle {
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    background: linear-gradient(135deg, #f05a28, #e80a89);
+    border-radius: 50%;
+    filter: blur(20px);
+    opacity: 0.8;
+}
+
+.product-img {
+    width: 90%; 
+    position: absolute;
+    top: -15%; 
+    transform: rotate(-20deg);
+    transition: all 0.5s ease-out;
+    z-index: 2;
+}
+
+/* 3D Pop-out effect on hover */
+.card:hover .product-img {
+    transform: rotate(-20deg) scale(1.05) translateY(-10px);
+}
+
+/* --- Typography & UI Components --- */
+.product-info {
+    transform: translateZ(40px);
+    text-align: center;
+    color: #ffffff;
+    margin-top: 10px;
+    position: relative;
+    z-index: 3; 
+}
+
+.product-title {
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.product-subtitle {
+    font-size: 14px;
+    color: #a0a0a0;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+}
+
+/* --- Interactive Elements (Buttons) --- */
+.size-selector {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.size-btn {
+    padding: 8px 15px;
+    background: transparent;
+    border: 1px solid #fff;
+    color: #fff;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.size-btn.active, .size-btn:hover {
+    background: #f05a28;
+    border-color: #f05a28;
+    color: white;
+    box-shadow: 0 0 15px rgba(240, 90, 40, 0.6);
+}
+
+.buy-btn {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(135deg, #f05a28, #e80a89);
+    border: none;
+    border-radius: 10px;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(240, 90, 40, 0.4);
+    transition: transform 0.3s ease;
+}
+
+.buy-btn:hover {
+    transform: scale(1.05);
+}
+
+/* =========================================
+   UI CREDIT STYLING (Subtle & Premium)
+========================================= */
+.ui-credit {
+    position: absolute;
+    bottom: 20px; 
+    color: #888; 
+    font-size: 14px;
+    letter-spacing: 1px;
+    z-index: 10;
+}
+
+.ui-credit a {
+    color: #f05a28; 
+    text-decoration: none;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.ui-credit a:hover {
+    color: #e80a89;
+    text-shadow: 0 0 10px rgba(232, 10, 137, 0.8); 
+}
